@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 
+const escape = (v: FormDataEntryValue | null) =>
+    String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+
 export async function POST(request: Request) {
     try {
         const formData = await request.formData()
-        const name = formData.get('name')
-        const email = formData.get('email')
-        const message = formData.get('message')
+        const name = escape(formData.get('name')).trim()
+        const email = escape(formData.get('email')).trim()
+        const message = escape(formData.get('message')).trim().replace(/\n/g, '<br>')
 
         if (!name || !email || !message) {
             return NextResponse.json(

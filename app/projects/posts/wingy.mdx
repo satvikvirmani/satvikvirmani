@@ -1,0 +1,41 @@
+---
+title: 'Wingy'
+subtitle: 'The tiny friend I randomly decided my Mac needed'
+publishedAt: '2026-12-10'
+summary: 'An animated desktop companion for macOS that flies around your screen and reacts to what you are doing: popcorn for YouTube, headphones for music, a tiny laptop when you code, and a nap when you walk away.'
+image: '/assets/projects/wingy/wingy.jpg'
+---
+
+Most of my projects start with a problem. Wingy didn’t.
+
+There was no bug to fix, no workflow to speed up, no college admin to outsmart. One afternoon I looked at my very serious, very empty desktop and decided it needed a tiny friend. That’s the whole origin story. I didn’t plan it, I didn’t research it, I just opened a new folder and started.
+
+## What is it?
+
+Wingy is a little animated companion that lives on your Mac. It flies around your screen and reacts to whatever you are doing:
+
+- **YouTube and video:** it grabs popcorn and watches with you. It even guesses the genre from the tab title: ramen for food videos, sunglasses for travel, a blanket for anything scary.
+- **Apple Music:** it puts headphones on and sings the chorus, line by line, from synced lyrics.
+- **Coding** (Xcode, VS Code, Terminal and friends): it opens its own tiny laptop and types along. It pretends to hit a bug, then cheers. It never touches your code.
+- **Working, browsing, gaming, meetings, chat apps:** each one gets its own prop and pose.
+- **Away from the keyboard:** after 30 seconds it gets drowsy, and at 75 it falls asleep. Move the mouse and it wakes up.
+
+You can drag it, click it, shake it, or call it over with ⌘W. Everything else lives in the menu-bar icon.
+
+## How it works
+
+The character is an SVG rig with its own CSS motion, shown in a transparent WebKit view that floats above everything else. Around it sits a small native menu-bar app written in Swift: it handles the window, the flying, activity detection and lyrics.
+
+Every two seconds, and on every app switch, Wingy checks which app is in front. With your permission it reads the browser tab’s title, or the song playing in Apple Music. The only data that ever leaves your Mac is a song’s title and artist, sent to LRCLIB to fetch lyrics, and you can turn that off.
+
+## Two editions
+
+**Wingy Lite** is the one most people should pick: a 340 KB universal app for Apple silicon and Intel, using roughly 13–17% CPU while it roams.
+
+**Wingy with chat** adds sound effects and something I couldn’t resist: you can talk to it. Your voice is transcribed on the Mac and answered by a local model through Ollama, and the conversation is wiped when chat stops. Nothing goes to the cloud.
+
+## What I learned
+
+Building something with no purpose turned out to be a fun way to learn: a native Swift menu-bar app, a transparent always-on-top window that has to stay light enough to leave running all day, and far too many hours tuning how a cartoon looks when it’s sleepy.
+
+It’s free and open source. If your desktop also feels a little lonely, [give it a friend](https://github.com/satvikvirmani/wingy).

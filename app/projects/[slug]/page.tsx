@@ -1,7 +1,11 @@
 import { notFound } from 'next/navigation'
 import { CustomMDX } from '@/app/components/mdx'
-import { formatDate, getProjectPosts } from '@/app/projects/utils'
+import Image from 'next/image'
+import Link from 'next/link'
+import { formatDate, getProjectPosts, readingTime } from '@/app/projects/utils'
 import { baseUrl } from '@/app/sitemap'
+import { PROJECT_META } from '@/app/data/site'
+import ReadingBar from '@/app/components/ui/ReadingBar'
 
 export async function generateStaticParams() {
   const posts = getProjectPosts()
@@ -64,44 +68,54 @@ export default async function Project({ params }: { params: any }) {
     notFound()
   }
 
+  const meta = PROJECT_META[slug]
+  const color = meta?.color ?? '#0A0A0A'
+  const fg = meta?.fg ?? '#F2EDE4'
+  const ordered = getProjectPosts().sort(
+    (a, b) => (PROJECT_META[a.slug]?.order ?? 99) - (PROJECT_META[b.slug]?.order ?? 99) || b.metadata.publishedAt.localeCompare(a.metadata.publishedAt),
+  )
+  const next = ordered[(ordered.findIndex((p) => p.slug === slug) + 1) % ordered.length]
+  const nextMeta = PROJECT_META[next.slug]
+
   return (
-    <section>
+    <article data-chapter="page" className="story">
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'ProjectPosting',
+            '@type': 'CreativeWork',
             headline: post.metadata.title,
             datePublished: post.metadata.publishedAt,
-            dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
-            image: post.metadata.image
-              ? `${baseUrl}${post.metadata.image}`
-              : `/og?title=${encodeURIComponent(post.metadata.title)}`,
+            image: `${baseUrl}${post.metadata.image}`,
             url: `${baseUrl}/projects/${post.slug}`,
-            author: {
-              '@type': 'Person',
-              name: 'My Portfolio',
-            },
+            author: { '@type': 'Person', name: 'Satvik Virmani', url: baseUrl },
           }),
         }}
       />
-      <h1 className="title font-semibold text-3xl tracking-tighter">
-        {post.metadata.title}
-      </h1>
-      <h2 className="font-semibold text-xl tracking-tighter text-neutral-500">
-        {post.metadata.subtitle}
-      </h2>
-      <div className="flex justify-between items-center mt-2 mb-8 text-sm">
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
-          {formatDate(post.metadata.publishedAt)}
-        </p>
-      </div>
-      <article className="prose">
+      <ReadingBar color={color} />
+      <header className="story__hero" style={{ background: color, color: fg }}>
+        <Link href="/projects" className="mono back">← All projects</Link>
+        <div className="story__meta mono">
+          <span className="pill">{meta?.tag ?? 'Archive'}</span>
+          <span>{formatDate(post.metadata.publishedAt)}</span>
+          <span>{readingTime(post.content)} min read</span>
+        </div>
+        <h1 className="display story__title">{post.metadata.title}</h1>
+        <p className="story__sub">{post.metadata.subtitle}</p>
+      </header>
+      <figure className="frame story__cover">
+        <Image src={post.metadata.image} alt={`${post.metadata.title} cover`} width={1600} height={1000} priority />
+      </figure>
+      <div className="prose">
         <CustomMDX source={post.content} />
-      </article>
-    </section>
+      </div>
+      <Link href={`/projects/${next.slug}`} className="next-card" style={{ background: nextMeta?.color ?? '#0A0A0A', color: nextMeta?.fg ?? '#F2EDE4' }} data-cursor="NEXT">
+        <span className="mono">Next project</span>
+        <span className="display">{next.metadata.title} →</span>
+      </Link>
+    </article>
   )
 }

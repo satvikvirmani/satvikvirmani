@@ -1,0 +1,37 @@
+---
+title: 'myShelf'
+subtitle: 'Because Pinterest wasn’t giving me the freedom I wanted'
+publishedAt: '2026-11-05'
+summary: 'Paste any website link and an AI reads it, then files it into your own category tree with a name, a description, tags and a confidence score.'
+image: '/assets/projects/myshelf/myshelf.jpg'
+---
+
+I save a lot of websites. Design inspiration, tools, papers, a random blog post I swear I’ll read later.
+
+For years they went onto Pinterest boards, and for years it almost worked. The problem was the “almost”. Boards are flat. My brain is not. A colour tool is design, but it’s also a dev tool, and it belongs next to the three other colour tools I forgot I saved. On someone else’s platform, I got someone else’s idea of how things should be organised.
+
+So I built my own shelf.
+
+## What is it?
+
+myShelf does one thing: **paste any website link, and an AI reads it and files it for you.**
+
+Each link becomes a card with:
+
+- a **name**,
+- a short **description**,
+- a set of **tags**,
+- a place in a **category tree** that I control,
+- and a **confidence score**, so I know when the AI is guessing.
+
+Then I can browse by category, search, filter by tag and sort, the way I actually think about these things.
+
+## How it works
+
+The classifier hands the page to Gemini along with my category tree, and asks it to pick where the link belongs. The taxonomy lives in code, so changing how my shelf is organised is a one-line edit, not a support ticket.
+
+Storage is Redis (Upstash) in production, or a plain JSON file locally. Adding a link works even without JavaScript: it’s a plain HTML form posting to `/add`. On a public URL, a passcode keeps strangers from filling my shelf. The engine has its own tests, and they run without an API key or a network connection.
+
+## Why it matters (to me)
+
+It’s a small tool. But it’s the first time my saved links feel like *mine*: organised by my categories, searchable my way, and not one algorithmic recommendation in sight.

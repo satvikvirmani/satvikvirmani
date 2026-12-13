@@ -1,29 +1,41 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Archivo_Black, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import Navbar from "./components/nav";
-import { Rubik } from "next/font/google";
-import Footer from "./components/footer";
+import Footer from "./components/shell/Footer";
+import Nav from "./components/shell/Nav";
+import Providers from "./components/shell/Providers";
+import { baseUrl } from "./sitemap";
+
+const display = Archivo_Black({ subsets: ["latin"], weight: "400", variable: "--font-display" });
+const body = Space_Grotesk({ subsets: ["latin"], variable: "--font-body" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Satvik Virmani",
-  description: "Portfolio website",
+  metadataBase: new URL(baseUrl),
+  title: "Satvik Virmani · Mostly engineer. Sometimes writer. Always curious.",
+  description:
+    "Portfolio of Satvik Virmani: ML and software engineer at NIT Kurukshetra. Skip2Smooth, myScheduler, Wingy, Commit Contract, myShelf, and a few poems.",
+  openGraph: {
+    title: "Satvik Virmani",
+    description: "Mostly engineer. Sometimes writer. Always curious.",
+    images: [{ url: "/og?title=Mostly%20engineer.%20Sometimes%20writer.%20Always%20curious." }],
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", creator: "@satvikvirmani" },
 };
 
-const rubik = Rubik({
-  subsets: ["latin"],
-});
+export const viewport: Viewport = {
+  themeColor: "#F2EDE4",
+};
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`mx-auto max-w-7xl text-gray-800 dark:text-gray-100 ${rubik.className} antialiased`}>
-        <header><Navbar /></header>
-        {children}
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Providers />
+        <Nav />
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>
