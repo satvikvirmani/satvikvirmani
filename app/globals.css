@@ -49,7 +49,7 @@ body {
 }
 html {
   min-width: 320px;
-  color-scheme: light;
+  color-scheme: only light;
   background: var(--bg);
   color: var(--fg);
   transition: background-color var(--t3) var(--ease-out), color var(--t3) var(--ease-out);

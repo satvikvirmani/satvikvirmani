@@ -12,6 +12,8 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
+  // Dark Reader and extensions built on it skip pages that carry this tag.
+  other: { "darkreader-lock": "true" },
   title: "Satvik Virmani · Mostly engineer. Sometimes writer. Always curious.",
   description:
     "Portfolio of Satvik Virmani: ML and software engineer at NIT Kurukshetra. Skip2Smooth, myScheduler, Wingy, Commit Contract, myShelf, and a few poems.",
@@ -25,6 +27,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // The design is light only: tell browsers and dark-mode extensions not to repaint it.
+  colorScheme: "only light",
   themeColor: [
     { media: "(max-width: 900px)", color: "#F7F4EE" },
     { color: "#F2EDE4" },
