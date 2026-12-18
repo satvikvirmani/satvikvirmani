@@ -43,8 +43,13 @@
   --sh-entity: #5ccfe6;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
 html {
   min-width: 320px;
+  color-scheme: light;
   background: var(--bg);
   color: var(--fg);
   transition: background-color var(--t3) var(--ease-out), color var(--t3) var(--ease-out);
@@ -171,7 +176,7 @@ main,
   z-index: 80;
   pointer-events: none;
   opacity: 0.07;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 0.8s steps(4) infinite;
 }
 @keyframes grain {
@@ -1422,6 +1427,14 @@ html.has-cursor textarea {
   grid-template-columns: 1fr 1fr;
   gap: 48px;
 }
+.hand__grid > * {
+  min-width: 0;
+}
+/* The box drawing must not wrap: the text shrinks to fit instead. */
+.hand .crt__body {
+  white-space: pre;
+  font-size: min(0.85rem, 3.05vw);
+}
 .crt {
   position: relative;
   background: #0f120a;
@@ -2199,6 +2212,46 @@ html.has-cursor textarea {
   }
   .shelf-form__row {
     flex-direction: column;
+  }
+}
+
+
+/* Phones: nothing may poke past the right edge. */
+@media (max-width: 700px) {
+  .hero__cue {
+    display: none;
+  }
+  .sticker {
+    max-width: calc(100% - 12px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .deck {
+    margin-right: 22px;
+  }
+  .deck__card {
+    transform: translate(calc(var(--pos) * 8px), calc(var(--pos) * 8px)) rotate(calc(var(--pos) * 1.5deg));
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .term,
+  .crt {
+    box-shadow: 6px 6px 0 var(--ink);
+    margin-right: 6px;
+  }
+  .crt {
+    box-shadow: 6px 6px 0 var(--acid);
+  }
+  .hand .crt__body {
+    padding: 14px 12px;
+  }
+}
+
+/* Touch screens: the animated grain costs frames and turns the paper muddy on iOS. */
+@media (max-width: 900px), (pointer: coarse) {
+  :root {
+    --paper: #f7f4ee;
+  }
+  .grain {
+    display: none;
   }
 }
 

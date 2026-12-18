@@ -127,18 +127,20 @@ function Particles({ count, reduced }: { count: number; reduced: boolean }) {
     const g = group.current;
     if (!u || !g) return;
     const d = Math.min(dt, 0.05);
+    // Easing per second, not per frame: a 0.05 step at 60fps is the same glide at 120fps.
+    const e = (x: number) => 1 - Math.pow(1 - x, d * 60);
     const t = state.clock.elapsedTime;
     const ch = CHAPTERS[getState().chapter] ?? CHAPTERS.page;
 
-    mix.current = Math.min(1, mix.current + d / 1.6);
+    mix.current = Math.min(1, mix.current + d / 1.8);
     u.uMix.value = mix.current;
     u.uTime.value = reduced ? 0 : t;
     u.uPixel.value = state.gl.getPixelRatio();
-    u.uFlap.value += ((current.current === "wings" && !reduced ? 1 : 0) - u.uFlap.value) * 0.05;
+    u.uFlap.value += ((current.current === "wings" && !reduced ? 1 : 0) - u.uFlap.value) * e(0.05);
     // On narrow screens the object sits behind the text, so it fades back.
-    const fade = size.width > 900 ? 1 : 0.35;
-    u.uOpacity.value += ((ch.dim ?? 0.9) * fade - u.uOpacity.value) * 0.05;
-    (u.uColor.value as THREE.Color).lerp(tmpColor.set(ch.fg), 0.06);
+    const fade = size.width > 900 ? 1 : 0.22;
+    u.uOpacity.value += ((ch.dim ?? 0.9) * fade - u.uOpacity.value) * e(0.04);
+    (u.uColor.value as THREE.Color).lerp(tmpColor.set(ch.fg), e(0.05));
 
     // Cursor in world space on the z=0 plane.
     pointer.set((live.pointerX * viewport.width) / 2, (live.pointerY * viewport.height) / 2, 0);
@@ -146,21 +148,21 @@ function Particles({ count, reduced }: { count: number; reduced: boolean }) {
     // Keep the object beside the text on wide screens, centred on narrow ones.
     const wide = size.width > 900;
     const side = wide ? ch.side * Math.min(1, viewport.width / 12) : 0;
-    g.position.x += (side - g.position.x) * 0.05;
+    g.position.x += (side - g.position.x) * e(0.04);
     const scale = (wide ? 1 : 0.7) * (SCALE[current.current] ?? 1);
-    g.scale.setScalar(g.scale.x + (scale - g.scale.x) * 0.05);
+    g.scale.setScalar(g.scale.x + (scale - g.scale.x) * e(0.04));
 
     // Scroll is the camera: velocity tilts the world, morphs pull the camera back.
     const v = THREE.MathUtils.clamp(live.velocity * 0.004, -0.6, 0.6);
     if (!reduced) {
       if (SPINS[current.current]) g.rotation.y += d * 0.18 + v * 0.05;
-      else g.rotation.y += (Math.sin(t * 0.35) * 0.35 + live.pointerX * 0.25 - g.rotation.y) * 0.04;
-      g.rotation.x += (-live.pointerY * 0.2 + v * 0.4 - g.rotation.x) * 0.06;
-      g.rotation.z += (Math.sin(live.progress * Math.PI * 4) * 0.06 - g.rotation.z) * 0.04;
+      else g.rotation.y += (Math.sin(t * 0.35) * 0.35 + live.pointerX * 0.25 - g.rotation.y) * e(0.035);
+      g.rotation.x += (-live.pointerY * 0.2 + v * 0.4 - g.rotation.x) * e(0.045);
+      g.rotation.z += (Math.sin(live.progress * Math.PI * 4) * 0.06 - g.rotation.z) * e(0.035);
     }
     const pull = Math.sin(mix.current * Math.PI) * 1.4;
-    camera.position.z += (7 + pull + Math.abs(v) * 1.5 - camera.position.z) * 0.08;
-    camera.position.y += (-live.progress * 0.6 - camera.position.y) * 0.05;
+    camera.position.z += (7 + pull + Math.abs(v) * 1.5 - camera.position.z) * e(0.06);
+    camera.position.y += (-live.progress * 0.6 - camera.position.y) * e(0.04);
     camera.lookAt(g.position.x * 0.15, 0, 0);
   });
 

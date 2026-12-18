@@ -4,7 +4,7 @@ import Lenis from "lenis";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { CHAPTERS } from "@/app/lib/chapters";
+import { CHAPTERS, PAPER } from "@/app/lib/chapters";
 import { sfx } from "@/app/lib/sound";
 import { flashShape, getState, live, scroller, setState, toast } from "@/app/lib/store";
 import Cursor from "./Cursor";
@@ -20,8 +20,10 @@ const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "Ar
 function applyChapter(id: string) {
   const ch = CHAPTERS[id] ?? CHAPTERS.page;
   const root = document.documentElement;
-  root.style.setProperty("--bg", ch.bg);
-  root.style.setProperty("--fg", ch.fg);
+  // Paper goes through the CSS variable, so phones get their lighter paper.
+  const css = (c: string) => (c === PAPER ? "var(--paper)" : c);
+  root.style.setProperty("--bg", css(ch.bg));
+  root.style.setProperty("--fg", css(ch.fg));
   root.dataset.chapter = ch.id;
   if (getState().chapter !== ch.id) {
     setState({ chapter: ch.id });
@@ -41,18 +43,38 @@ export default function Providers() {
     let raf = 0;
     let last = window.scrollY;
     if (!reduced) {
-      lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
-      scroller.to = (target) => lenis!.scrollTo(target as string | number, { offset: 0, duration: 1.4 });
+      // A lower lerp glides a little longer after the wheel stops. Touch keeps native scrolling.
+      lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, touchMultiplier: 1 });
+      scroller.to = (target) =>
+        lenis!.scrollTo(target as string | number, { offset: 0, duration: 1.5, easing: (t) => 1 - Math.pow(1 - t, 4) });
     }
+    // Reading the page height forces layout, so it is measured on resize, not every frame.
+    let max = 0;
+    const measure = () => {
+      max = document.documentElement.scrollHeight - window.innerHeight;
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    let lastProgress = -1;
+    let prevTime = performance.now();
     const loop = (time: number) => {
       lenis?.raf(time);
+      const dt = Math.min(time - prevTime, 50) / 16.667;
+      prevTime = time;
       const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      live.velocity = live.velocity * 0.85 + (y - last) * 0.15;
+      // Smoothed per frame of 60fps, so the feel is the same on 120Hz screens.
+      const k = 1 - Math.pow(0.85, dt);
+      live.velocity += ((y - last) / Math.max(dt, 0.001) - live.velocity) * k;
       last = y;
       live.scroll = y;
-      live.progress = max > 0 ? y / max : 0;
-      document.documentElement.style.setProperty("--progress", String(live.progress));
+      live.progress = max > 0 ? Math.min(1, y / max) : 0;
+      // Only the reading bar uses this: writing it on <html> every frame restyled the whole page.
+      if (Math.abs(live.progress - lastProgress) > 0.0005) {
+        lastProgress = live.progress;
+        const bar = document.querySelector<HTMLElement>(".reading-bar");
+        if (bar) bar.style.setProperty("--progress", live.progress.toFixed(4));
+      }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -63,6 +85,7 @@ export default function Providers() {
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      ro.disconnect();
       lenis?.destroy();
       window.removeEventListener("pointermove", onMove);
     };
