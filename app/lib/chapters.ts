@@ -20,9 +20,9 @@ export const INK = "#0A0A0A";
 export const CHAPTERS: Record<string, Chapter> = {
   hero: { id: "hero", label: "Hello", num: "00", bg: PAPER, fg: INK, shape: "bolt", side: 3.3, rail: true },
   about: { id: "about", label: "Now", num: "01", bg: PAPER, fg: INK, shape: "sphere", side: 2.6, dim: 0.55, rail: true },
-  s2s: { id: "s2s", label: "Skip2Smooth", num: "02", bg: "#FF5B1F", fg: INK, shape: "film", side: 2.4, rail: true },
+  sched: { id: "sched", label: "myScheduler", num: "02", bg: "#2B4BFF", fg: PAPER, shape: "calendar", side: 2.5, rail: true },
   hedge: { id: "hedge", label: "RL hedging", num: "03", bg: "#1FD18E", fg: INK, shape: "paths", side: 2.4, rail: true },
-  sched: { id: "sched", label: "myScheduler", num: "04", bg: "#2B4BFF", fg: PAPER, shape: "calendar", side: 2.5, rail: true },
+  s2s: { id: "s2s", label: "Skip2Smooth", num: "04", bg: "#FF5B1F", fg: INK, shape: "film", side: 2.4, rail: true },
   wingy: { id: "wingy", label: "Wingy", num: "05", bg: "#FF4FB8", fg: INK, shape: "wings", side: 2.4, rail: true },
   devx: { id: "devx", label: "Dev Experience", num: "06", bg: "#7B5CFF", fg: INK, shape: "infinity", side: 2.3, rail: true },
   shelf: { id: "shelf", label: "myShelf", num: "07", bg: "#E8332A", fg: INK, shape: "masonry", side: 2.5, rail: true },

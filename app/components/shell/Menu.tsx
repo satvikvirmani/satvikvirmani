@@ -7,7 +7,7 @@ import { SOCIALS, EMAIL } from "@/app/data/site";
 
 const LINKS = [
   { href: "/", label: "Home", color: "#D4FF3A" },
-  { href: "/#s2s", label: "Work", color: "#FF5B1F" },
+  { href: "/#sched", label: "Work", color: "#2B4BFF" },
   { href: "/projects", label: "All projects", color: "#2B4BFF" },
   { href: "/poems", label: "Poems", color: "#FF4FB8" },
   { href: "/resume", label: "Resume", color: "#7B5CFF" },

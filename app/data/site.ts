@@ -39,26 +39,26 @@ export type Featured = {
 
 export const FEATURED: Featured[] = [
   {
-    slug: "skip2smooth",
-    chapter: "s2s",
-    title: "Skip2Smooth",
-    tag: "Research · ML · Video",
-    year: "2025",
-    stack: ["Python", "PyTorch", "FILM", "LPIPS", "CUDA", "Supabase", "Streamlit"],
-    quote: "Why am I sending every single frame when half of them barely change from the last one?",
+    slug: "myScheduler",
+    chapter: "sched",
+    title: "myScheduler",
+    tag: "End-to-end · Flutter · Supabase",
+    year: "2026",
+    stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Realtime"],
+    quote: "I was juggling five apps to answer one question: do I have class tomorrow?",
     problem:
-      "Sharing a video on a weak connection takes forever, and most of what you send is frames that barely differ from the ones before them.",
+      "At college, my timetable, attendance, exam dates and group chats all lived in different places, and exam schedules were buried in a PDF from 2007.",
     build:
-      "The sender scores every frame with MSE, SSIM and LPIPS and keeps only the keyframes that matter. The receiver uses Google’s FILM model to rebuild the frames in between. A separate CUDA service, s2s-gpu-metrics, computes the metrics in GPU batches.",
+      "So I built the whole thing myself, from database to UI: a Flutter app on Supabase with timetables, attendance tracking, exam schedules, marks, a GPA calculator and real-time team chat.",
     outcome:
-      "Files up to 90% smaller, played back as smooth full-frame video. It grew into three repos and is what I am researching now: a frame-interpolation video transmission framework.",
+      "One app instead of five. It even tells you how many more classes you can skip, which is either helpful or dangerous.",
     stats: [
-      { value: 90, prefix: "↓", suffix: "%", caption: "smaller files, at best" },
-      { value: 3, caption: "perceptual metrics: MSE · SSIM · LPIPS" },
-      { value: 3, caption: "repos: app, VidCompressorX, GPU metrics API" },
+      { value: 5, suffix: "→1", caption: "apps replaced" },
+      { value: 6, caption: "modules, one login" },
+      { value: 10, suffix: " h", caption: "day on one scaled timeline, 08:00 to 18:00" },
     ],
-    github: "https://github.com/satvikvirmani/skip2smooth",
-    image: "/assets/projects/skip2smooth/skip2smooth.jpg",
+    github: "https://github.com/satvikvirmani/my_scheduler",
+    image: "/assets/projects/myScheduler/primary.png",
     cta: "READ",
   },
   {
@@ -85,26 +85,26 @@ export const FEATURED: Featured[] = [
     cta: "READ",
   },
   {
-    slug: "myScheduler",
-    chapter: "sched",
-    title: "myScheduler",
-    tag: "End-to-end · Flutter · Supabase",
-    year: "2026",
-    stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Realtime"],
-    quote: "I was juggling five apps to answer one question: do I have class tomorrow?",
+    slug: "skip2smooth",
+    chapter: "s2s",
+    title: "Skip2Smooth",
+    tag: "Research · ML · Video",
+    year: "2025",
+    stack: ["Python", "PyTorch", "FILM", "LPIPS", "CUDA", "Supabase", "Streamlit"],
+    quote: "Why am I sending every single frame when half of them barely change from the last one?",
     problem:
-      "At college, my timetable, attendance, exam dates and group chats all lived in different places, and exam schedules were buried in a PDF from 2007.",
+      "Sharing a video on a weak connection takes forever, and most of what you send is frames that barely differ from the ones before them.",
     build:
-      "So I built the whole thing myself, from database to UI: a Flutter app on Supabase with timetables, attendance tracking, exam schedules, marks, a GPA calculator and real-time team chat.",
+      "The sender scores every frame with MSE, SSIM and LPIPS and keeps only the keyframes that matter. The receiver uses Google’s FILM model to rebuild the frames in between. A separate CUDA service, s2s-gpu-metrics, computes the metrics in GPU batches.",
     outcome:
-      "One app instead of five. It even tells you how many more classes you can skip, which is either helpful or dangerous.",
+      "Files up to 90% smaller, played back as smooth full-frame video. It grew into three repos and is what I am researching now: a frame-interpolation video transmission framework.",
     stats: [
-      { value: 5, suffix: "→1", caption: "apps replaced" },
-      { value: 6, caption: "modules, one login" },
-      { value: 10, suffix: " h", caption: "day on one scaled timeline, 08:00 to 18:00" },
+      { value: 90, prefix: "↓", suffix: "%", caption: "smaller files, at best" },
+      { value: 3, caption: "perceptual metrics: MSE · SSIM · LPIPS" },
+      { value: 3, caption: "repos: app, VidCompressorX, GPU metrics API" },
     ],
-    github: "https://github.com/satvikvirmani/my_scheduler",
-    image: "/assets/projects/myScheduler/primary.png",
+    github: "https://github.com/satvikvirmani/skip2smooth",
+    image: "/assets/projects/skip2smooth/skip2smooth.jpg",
     cta: "READ",
   },
   {
@@ -224,9 +224,9 @@ export const EXPERIENCE = [
 
 /** Colour and story order for the projects index and story pages. */
 export const PROJECT_META: Record<string, { color: string; fg: string; tag: string; order: number; group: "featured" | "hand" | "archive" }> = {
-  skip2smooth: { color: "#FF5B1F", fg: "#0A0A0A", tag: "Research · ML", order: 1, group: "featured" },
+  skip2smooth: { color: "#FF5B1F", fg: "#0A0A0A", tag: "Research · ML", order: 3, group: "featured" },
   "rl-derivative-hedging": { color: "#1FD18E", fg: "#0A0A0A", tag: "Research · RL", order: 2, group: "featured" },
-  myScheduler: { color: "#2B4BFF", fg: "#F2EDE4", tag: "End-to-end", order: 3, group: "featured" },
+  myScheduler: { color: "#2B4BFF", fg: "#F2EDE4", tag: "End-to-end", order: 1, group: "featured" },
   wingy: { color: "#FF4FB8", fg: "#0A0A0A", tag: "Just for fun", order: 4, group: "featured" },
   "commit-contract": { color: "#7B5CFF", fg: "#0A0A0A", tag: "Dev experience", order: 5, group: "featured" },
   "infinity-theme": { color: "#7B5CFF", fg: "#0A0A0A", tag: "Dev experience", order: 6, group: "featured" },
