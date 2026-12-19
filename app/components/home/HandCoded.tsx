@@ -47,7 +47,7 @@ export default function HandCoded() {
   return (
     <section id="hand" data-chapter="hand" className="chapter hand" aria-labelledby="hand-title">
       <header className="chapter__head">
-        <span className="mono">07 · BEFORE AUTOCOMPLETE</span>
+        <span className="mono">08 · BEFORE AUTOCOMPLETE</span>
         <Lines as="h2" id="hand-title" lines={["Hand-coded", "era."]} className="display h-xl" />
         <p className="lead">Built back when I wrote every single line by hand. No Copilot, lots of Stack Overflow.</p>
       </header>

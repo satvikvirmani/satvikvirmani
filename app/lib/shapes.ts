@@ -18,7 +18,8 @@ export type ShapeName =
   | "paper"
   | "helix"
   | "torus"
-  | "smiley";
+  | "smiley"
+  | "paths";
 
 /** Seeded RNG so every visit builds the same shapes. */
 function rng(seed = 7) {
@@ -344,6 +345,43 @@ const gen: Record<ShapeName, (n: number, r: () => number) => Pt[]> = {
     }
     return out;
   },
+
+  // A fan of simulated stock-price paths, all starting at today's price, layered in depth:
+  // what the hedging agent trains on.
+  paths: (n, r) => {
+    const P = 26;
+    const K = 90;
+    const walks: number[][] = [];
+    for (let p = 0; p < P; p++) {
+      let y = 0;
+      let v = 0.04 + r() * 0.05;
+      const w = [0];
+      for (let k = 1; k <= K; k++) {
+        // Variance that wanders, like Heston, so some paths fan out far more than others.
+        v = Math.max(0.005, v + 0.12 * (0.06 - v) + 0.05 * Math.sqrt(v) * (r() - 0.5) * 3.4);
+        y += Math.sqrt(v) * (r() - 0.5) * 0.62;
+        w.push(y);
+      }
+      walks.push(w);
+    }
+    const out: Pt[] = [];
+    for (let i = 0; i < n; i++) {
+      if (r() < 0.07) {
+        // The strike, as a dashed line at today's price.
+        const t = Math.floor(r() * 15) * 2 + r();
+        out.push([-3.2 + (t / 30) * 6.4, 0, (r() - 0.5) * 0.1]);
+        continue;
+      }
+      const p = Math.floor(r() * P);
+      const t = r() * K;
+      const k = Math.floor(t);
+      const f = t - k;
+      const w = walks[p];
+      const y = w[k] + (w[Math.min(K, k + 1)] - w[k]) * f;
+      out.push([-3.2 + (t / K) * 6.4, y * 1.15 + (r() - 0.5) * 0.03, (p / (P - 1) - 0.5) * 1.6]);
+    }
+    return out;
+  },
 };
 
 /** Shapes that look good spinning all the way round. Flat ones only sway. */
@@ -367,6 +405,7 @@ export const SCALE: Partial<Record<ShapeName, number>> = {
   lattice: 0.9,
   paper: 0.95,
   bolt: 1.05,
+  paths: 0.66,
 };
 
 const cache = new Map<string, Float32Array>();

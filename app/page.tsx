@@ -4,6 +4,7 @@ import DevxDemo from "./components/home/DevxDemo";
 import Experience from "./components/home/Experience";
 import FrameSkipDemo from "./components/home/FrameSkipDemo";
 import HandCoded from "./components/home/HandCoded";
+import HedgeDemo from "./components/home/HedgeDemo";
 import Hero from "./components/home/Hero";
 import Numbers from "./components/home/Numbers";
 import ProjectChapter from "./components/home/ProjectChapter";
@@ -16,6 +17,7 @@ import { getPoems } from "./poems/utils";
 
 const DEMOS: Record<string, React.ReactNode> = {
   s2s: <FrameSkipDemo />,
+  hedge: <HedgeDemo />,
   sched: <SchedulerDemo />,
   wingy: <WingyDemo />,
   devx: <DevxDemo />,

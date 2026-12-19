@@ -6,7 +6,7 @@ export default function Numbers() {
   return (
     <section id="numbers" data-chapter="numbers" className="chapter numbers" aria-labelledby="numbers-title">
       <header className="chapter__head">
-        <span className="mono">08 · BY THE NUMBERS</span>
+        <span className="mono">09 · BY THE NUMBERS</span>
         <Lines as="h2" id="numbers-title" lines={["Receipts."]} className="display h-xl" />
       </header>
       <ul className="bento">

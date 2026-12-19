@@ -6,7 +6,7 @@ export default function Experience() {
   return (
     <section id="experience" data-chapter="experience" className="chapter experience" aria-labelledby="exp-title">
       <header className="chapter__head">
-        <span className="mono">10 · THE PATH SO FAR</span>
+        <span className="mono">11 · THE PATH SO FAR</span>
         <Lines as="h2" id="exp-title" lines={["Path."]} className="display h-xl" />
       </header>
       <ol className="timeline">

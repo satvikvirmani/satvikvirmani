@@ -62,6 +62,29 @@ export const FEATURED: Featured[] = [
     cta: "READ",
   },
   {
+    slug: "rl-derivative-hedging",
+    chapter: "hedge",
+    title: "RL Hedging",
+    tag: "Research · RL · Quant finance",
+    year: "2026",
+    stack: ["Python", "PyTorch", "PPO", "Heston model", "NumPy", "pytest"],
+    quote: "A paper said a learning agent could out-hedge the textbook once trading gets expensive. I wanted to check that myself.",
+    problem:
+      "A trading desk has sold an option and must hedge it with the stock and a second option. The textbook Delta-Vega hedge re-trades both at every step, and every trade costs money.",
+    build:
+      "I rebuilt Colombi, Di Francesco and Rossi (2026) in typed, tested Python: a Heston market simulator and pricer, checked against Monte Carlo and finite differences, a batched PyTorch environment and a PPO agent that sees only what a trader can see. Then I added a variant that learns faster, and tested it on markets it never trained on.",
+    outcome:
+      "Once option trades cost 5%, the agent beats the textbook hedge by trading half as much. With cheap trading the textbook still wins, and one version fell short of the paper. The write-up says so plainly.",
+    stats: [
+      { value: 49, prefix: "↓", suffix: "%", caption: "trading costs vs the textbook hedge, at 1bp / 5%" },
+      { value: 10, suffix: "k", caption: "test episodes per scenario, 300 trades each" },
+      { value: 4, suffix: "/4", caption: "unseen market regimes where it beat the desk’s hedge" },
+    ],
+    github: "https://github.com/satvikvirmani/rl-derivative-hedging",
+    image: "/assets/projects/rl-derivative-hedging/episode.jpg",
+    cta: "READ",
+  },
+  {
     slug: "myScheduler",
     chapter: "sched",
     title: "myScheduler",
@@ -202,11 +225,12 @@ export const EXPERIENCE = [
 /** Colour and story order for the projects index and story pages. */
 export const PROJECT_META: Record<string, { color: string; fg: string; tag: string; order: number; group: "featured" | "hand" | "archive" }> = {
   skip2smooth: { color: "#FF5B1F", fg: "#0A0A0A", tag: "Research · ML", order: 1, group: "featured" },
-  myScheduler: { color: "#2B4BFF", fg: "#F2EDE4", tag: "End-to-end", order: 2, group: "featured" },
-  wingy: { color: "#FF4FB8", fg: "#0A0A0A", tag: "Just for fun", order: 3, group: "featured" },
-  "commit-contract": { color: "#7B5CFF", fg: "#0A0A0A", tag: "Dev experience", order: 4, group: "featured" },
-  "infinity-theme": { color: "#7B5CFF", fg: "#0A0A0A", tag: "Dev experience", order: 5, group: "featured" },
-  myshelf: { color: "#E8332A", fg: "#0A0A0A", tag: "AI tool", order: 6, group: "featured" },
-  musicfp: { color: "#0A0A0A", fg: "#D4FF3A", tag: "Hand-coded", order: 7, group: "hand" },
-  playmedia: { color: "#0A0A0A", fg: "#D4FF3A", tag: "Hand-coded", order: 8, group: "hand" },
+  "rl-derivative-hedging": { color: "#1FD18E", fg: "#0A0A0A", tag: "Research · RL", order: 2, group: "featured" },
+  myScheduler: { color: "#2B4BFF", fg: "#F2EDE4", tag: "End-to-end", order: 3, group: "featured" },
+  wingy: { color: "#FF4FB8", fg: "#0A0A0A", tag: "Just for fun", order: 4, group: "featured" },
+  "commit-contract": { color: "#7B5CFF", fg: "#0A0A0A", tag: "Dev experience", order: 5, group: "featured" },
+  "infinity-theme": { color: "#7B5CFF", fg: "#0A0A0A", tag: "Dev experience", order: 6, group: "featured" },
+  myshelf: { color: "#E8332A", fg: "#0A0A0A", tag: "AI tool", order: 7, group: "featured" },
+  musicfp: { color: "#0A0A0A", fg: "#D4FF3A", tag: "Hand-coded", order: 8, group: "hand" },
+  playmedia: { color: "#0A0A0A", fg: "#D4FF3A", tag: "Hand-coded", order: 9, group: "hand" },
 };

@@ -7,7 +7,7 @@ export default function Writing({ poems }: { poems: PoemCard[] }) {
   return (
     <section id="writing" data-chapter="writing" className="chapter writing" aria-labelledby="writing-title">
       <header className="chapter__head">
-        <span className="mono">09 · SOMETIMES, WORDS</span>
+        <span className="mono">10 · SOMETIMES, WORDS</span>
         <Lines as="h2" id="writing-title" lines={["Sometimes,", "words."]} className="display h-xl" />
         <p className="lead">Not everything I make compiles. A few poems.</p>
       </header>
