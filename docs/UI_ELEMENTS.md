@@ -428,6 +428,5 @@ Each featured project is a full chapter with its own colour that floods the page
 
 ## Still to do
 
-- Replace the two placeholder poems in `app/poems/posts/` with real ones.
 - Set `NEXT_PUBLIC_SITE_URL` to the real domain (used by the sitemap, OG tags, RSS).
 - 131: parallax inside the media frames.

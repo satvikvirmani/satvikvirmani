@@ -33,6 +33,14 @@ export const CHAPTERS: Record<string, Chapter> = {
   contact: { id: "contact", label: "Say hi", num: "12", bg: "#D4FF3A", fg: INK, shape: "torus", side: 2.6, rail: true },
   page: { id: "page", label: "", num: "", bg: PAPER, fg: INK, shape: "sphere", side: 3.2, dim: 0.25 },
   poem: { id: "poem", label: "", num: "", bg: PAPER, fg: INK, shape: "paper", side: 0, dim: 0.12 },
+  // Poems: each section of a poem is its own chapter.
+  "poem-trip": { id: "poem-trip", label: "", num: "", bg: "#13091F", fg: "#E9FF6B", shape: "smiley", side: 3, dim: 0.7 },
+  "poem-reaper": { id: "poem-reaper", label: "", num: "", bg: "#050505", fg: "#9E978C", shape: "scatter", side: 0, dim: 0.5 },
+  "chains-dog": { id: "chains-dog", label: "", num: "", bg: "#EFE6D2", fg: "#1A1712", shape: "lattice", side: 3, dim: 0.45 },
+  "chains-ship": { id: "chains-ship", label: "", num: "", bg: "#0F2B3C", fg: "#EDE6D3", shape: "waves", side: 0, dim: 0.5 },
+  "chains-man": { id: "chains-man", label: "", num: "", bg: "#241E1A", fg: "#EADFC8", shape: "knot", side: 3, dim: 0.45 },
+  "office-desk": { id: "office-desk", label: "", num: "", bg: "#D6DADD", fg: "#15191E", shape: "calendar", side: 3.1, dim: 0.4 },
+  "office-escape": { id: "office-escape", label: "", num: "", bg: "#CFE8F3", fg: "#0E2233", shape: "peaks", side: 0, dim: 0.35 },
   lost: { id: "lost", label: "", num: "", bg: INK, fg: PAPER, shape: "scatter", side: 0, dim: 0.8 },
 };
 

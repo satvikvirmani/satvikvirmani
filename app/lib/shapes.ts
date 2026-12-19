@@ -19,7 +19,9 @@ export type ShapeName =
   | "helix"
   | "torus"
   | "smiley"
-  | "paths";
+  | "paths"
+  | "waves"
+  | "peaks";
 
 /** Seeded RNG so every visit builds the same shapes. */
 function rng(seed = 7) {
@@ -382,6 +384,36 @@ const gen: Record<ShapeName, (n: number, r: () => number) => Pt[]> = {
     }
     return out;
   },
+
+  // A rolling sea surface, seen from a low angle.
+  waves: (n, r) => {
+    const out: Pt[] = [];
+    for (let i = 0; i < n; i++) {
+      const x = (r() - 0.5) * 9;
+      const z = (r() - 0.5) * 4;
+      const y = Math.sin(x * 1.1 + z * 0.8) * 0.35 + Math.sin(x * 2.3 - z * 1.7) * 0.12 - 1.2 + z * 0.35;
+      out.push([x, y, z]);
+    }
+    return out;
+  },
+
+  // A Himalayan ridge line with snow scattered below the peaks.
+  peaks: (n, r) => {
+    const ridge = (x: number) =>
+      -1.4 + Math.max(0, 2.6 - Math.abs(x + 1.2) * 1.3) + Math.max(0, 1.9 - Math.abs(x - 1.6) * 1.1) + Math.sin(x * 5.3) * 0.08;
+    const out: Pt[] = [];
+    for (let i = 0; i < n; i++) {
+      const x = (r() - 0.5) * 8;
+      const top = ridge(x);
+      if (r() < 0.55) out.push([x, top + (r() - 0.5) * 0.05, (r() - 0.5) * 0.3]);
+      else {
+        // Snow below the ridge, thinning towards the valley.
+        const d = Math.pow(r(), 1.8) * (top + 1.6);
+        out.push([x, top - d, (r() - 0.5) * 0.8]);
+      }
+    }
+    return out;
+  },
 };
 
 /** Shapes that look good spinning all the way round. Flat ones only sway. */
@@ -406,6 +438,8 @@ export const SCALE: Partial<Record<ShapeName, number>> = {
   paper: 0.95,
   bolt: 1.05,
   paths: 0.66,
+  waves: 0.9,
+  peaks: 0.85,
 };
 
 const cache = new Map<string, Float32Array>();

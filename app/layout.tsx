@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Archivo_Black, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Footer from "./components/shell/Footer";
 import Nav from "./components/shell/Nav";
@@ -9,6 +9,8 @@ import { baseUrl } from "./sitemap";
 const display = Archivo_Black({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 const body = Space_Grotesk({ subsets: ["latin"], variable: "--font-body" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+// Only Liberty’s Lament uses it, so it is not preloaded on every page.
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -37,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable}`}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <Providers />

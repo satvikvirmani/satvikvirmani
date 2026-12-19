@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { POEM_THEMES, cardStyle } from "@/app/poems/themes";
 import { FadeUp, Lines } from "../ui/Reveal";
 
 export type PoemCard = { slug: string; title: string; first: string; year: string; placeholder: boolean };
@@ -9,19 +10,19 @@ export default function Writing({ poems }: { poems: PoemCard[] }) {
       <header className="chapter__head">
         <span className="mono">10 · SOMETIMES, WORDS</span>
         <Lines as="h2" id="writing-title" lines={["Sometimes,", "words."]} className="display h-xl" />
-        <p className="lead">Not everything I make compiles. A few poems.</p>
+        <p className="lead">Not everything I make compiles. Three poems, each in its own world.</p>
       </header>
       <ul className="poems">
         {poems.map((p, i) => (
           <FadeUp key={p.slug} delay={i * 0.06}>
             <li>
-              <Link href={`/poems/${p.slug}`} className="poem-card" data-cursor="READ">
+              <Link href={`/poems/${p.slug}`} className="poem-card" data-cursor="READ" style={cardStyle(p.slug)}>
                 <span className="mono poem-card__n">{String(i + 1).padStart(2, "0")}</span>
                 <span className="poem-card__t display">{p.title}</span>
                 <span className="poem-card__first" style={{ ["--len" as string]: p.first.length }}>
                   {p.first}
                 </span>
-                <span className="mono poem-card__y">{p.placeholder ? "coming soon" : p.year}</span>
+                <span className="mono poem-card__y">{POEM_THEMES[p.slug]?.theme ?? p.year}</span>
               </Link>
             </li>
           </FadeUp>
