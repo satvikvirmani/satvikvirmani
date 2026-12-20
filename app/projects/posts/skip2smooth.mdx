@@ -2,7 +2,7 @@
 title: 'Skip2Smooth'
 subtitle: 'AI-Powered Video Compression That Actually Works'
 publishedAt: '2025-12-25'
-summary: 'A smart video compression system that uses keyframe selection and AI interpolation to reduce file sizes by up to 90% while maintaining quality. Because nobody should wait 3 hours to send a video to their friend.'
+summary: 'Video compression by omission: send only the frames that matter and let AI rebuild the rest. On a 30 fps test clip it sends 61% less data than H.264 and looks better at the same size. Below about 15 fps, plain H.264 wins.'
 image: '/assets/projects/skip2smooth/skip2smooth.jpg'
 ---
 
@@ -83,16 +83,36 @@ Let me geek out for a moment on some of the more interesting technical challenge
 
 **Supabase Integration**: I chose Supabase for storage because it's basically "Postgres + Storage as a Service." The database tracks metadata (file names, upload times, identifiers) while the storage bucket holds the actual video files. The Python client makes it super easy to work with.
 
-## Real-World Performance
+## Real-World Performance (measured, this time)
 
-In my testing, Skip2Smooth typically achieves:
-- 60-80% compression for talking-head videos (like vlogs or presentations)
-- 40-60% compression for moderate motion (like walking around)
-- 20-40% compression for high-action content (sports, action scenes)
+An earlier version of this page promised "up to 90%". Then I benchmarked it properly, against plain H.264 at the same file size, and found out what my own code was actually doing. It was humbling, so here are the real numbers.
 
-The quality retention is usually in the 85-95% range perceptually. Sometimes the reconstructed video actually looks *smoother* than the original because FILM is so good at motion interpolation.
+The test clip is classroom.mp4 from [Intel's sample videos](https://github.com/intel-iot-devkit/sample-videos) (CC-BY-4.0): 10 seconds at 640×360, 30 fps. Every version keeps 74 of the 300 frames, FILM rebuilds the rest, and everything is scored against the original. Both H.264 rows encode every frame; "normal" is CRF 23.
 
-The biggest bottleneck is the FILM model inference. On a decent GPU, you can process about 2-5 frames per second during reconstruction. On CPU only, drop that to 0.2-0.5 fps. So yeah, GPU recommended if you're doing this regularly.
+<table>
+  <thead>
+    <tr><th>Version</th><th>Sent</th><th>PSNR, avg / worst 5%</th><th>LPIPS ↓</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Old selector</td><td>83.7 KB</td><td>32.87 / 26.94 dB</td><td>0.0203</td></tr>
+    <tr><td>v2 selector</td><td>91.3 KB</td><td>36.55 / 35.04 dB</td><td>0.0135</td></tr>
+    <tr><td>H.264, same size</td><td>91.6 KB</td><td>35.71 / 35.11 dB</td><td>0.0310</td></tr>
+    <tr><td>H.264, normal</td><td>232.0 KB</td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+So Skip2Smooth sends 61% less data than the same clip in H.264, and at equal size its output has 56% lower perceptual error (LPIPS).
+
+What the benchmark caught in the old version:
+- My three-metric score was 99.9% MSE. MSE runs in the hundreds while SSIM and LPIPS stay below 1, so SSIM and LPIPS never stood a chance. v2 normalizes each metric first.
+- It kept a frame only when the difference *and* its change crossed thresholds, so steady motion got skipped entirely. On a 60 fps clip that meant a 155-frame gap for FILM to fill. v2 spaces keyframes by time and motion; the longest gap is now 7 frames.
+- It kept the frame before each change instead of after, never sent the last frame, and the receiver always played back at 30 fps.
+
+Where it loses: frame rate decides everything. On 10-12 fps footage, consecutive frames are too far apart for FILM, and plain H.264 at the same size wins by 5-10 dB. Use this on 30 fps and up.
+
+Also humbling: plain "keep every 4th frame" matched my clever selector's average quality within 0.1 dB. v2 only wins on the worst frames (+0.5 to +1.3 dB), which happen to be the stutters you actually notice.
+
+Speed: on CPU, FILM rebuilds about half a frame per second at 640×360, even after v2 caches its feature and flow work per gap (1.6-1.9× faster, identical output). Use a GPU. Computing the metrics on a small copy made that step 44× faster on 1080p.
 
 ## The Features That Make It Special
 
