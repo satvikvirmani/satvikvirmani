@@ -6,9 +6,9 @@ summary: 'Video compression by omission: send only the frames that matter and le
 image: '/assets/projects/skip2smooth/skip2smooth.jpg'
 ---
 
-Creating Skip2Smooth started from pure frustration. You know that feeling when you're trying to send a video to someone and it's taking forever because the file is massive? Or when you're traveling with limited data and want to share a moment but WhatsApp just won't cooperate? Yeah, I was there too many times.
+Skip2Smooth started as a research question, not a horror story about a slow upload. Video codecs already squeeze out repeated pixels, but they still send something for every frame. I wanted to know what happens if you don't.
 
-I started thinking: "Why am I sending every single frame when half of them barely change from the previous one?" If you think about a typical video, most frames are pretty similar to the ones right before them. Your face doesn't teleport across the screen between frames – it moves smoothly. So why not just send the important moments and let the computer fill in the gaps?
+The question was simple: "Why send every single frame when half of them barely change from the previous one?" If you think about a typical video, most frames are pretty similar to the ones right before them. Your face doesn't teleport across the screen between frames – it moves smoothly. So why not just send the important moments and let the computer fill in the gaps?
 
 That's when I discovered Google's FILM (Frame Interpolation for Large Motion) model, and everything clicked. What if I could build a system that intelligently picks out the frames that matter, sends just those, and then uses AI to recreate the smooth motion on the other end? That became Skip2Smooth.
 
@@ -65,7 +65,7 @@ The tricky part was handling different gap sizes. Sometimes frames are only 5 fr
 
 I built the interface with Streamlit because I wanted something clean and simple. No one wants to mess with command-line arguments when they're just trying to send a video.
 
-**On the sender side**, you upload your video, and the system shows you a real-time graph of frame differences. It's actually pretty mesmerizing to watch – you can literally see where the action happens in your video. Then you use a slider to pick how much compression you want. Want 70% size reduction? 90%? Your call. The system finds the optimal settings to hit that target.
+**On the sender side**, you upload your video, and the system shows you a real-time graph of frame differences. It's actually pretty mesmerizing to watch – you can literally see where the action happens in your video. Then you use a slider to pick what share of frames to drop. Dropping 75% of a 30 fps video leaves about one kept frame every 4, which is where FILM still does well.
 
 When you hit "Compress," it processes the video and shows you side-by-side comparisons. You can see exactly what the compressed version looks like before sending it. When you're happy, click "Send" and it generates a UUID that you share with whoever needs the video.
 
@@ -166,4 +166,4 @@ And if you're dealing with terrible upload speeds or data caps, give Skip2Smooth
 
 ---
 
-*Built with Python, TensorFlow, Streamlit, and way too much coffee. Powered by Google's FILM model and the frustration of slow internet.*
+*Built with Python, TensorFlow, Streamlit, and way too much coffee. Powered by Google's FILM model and a benchmark that hurt my feelings.*
