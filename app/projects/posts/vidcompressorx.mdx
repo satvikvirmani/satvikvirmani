@@ -28,6 +28,8 @@ The breakthrough came when I started combining multiple metrics that mirror how 
 
 By combining these three metrics with carefully tuned weights (50% MSE, 30% SSIM, 20% LPIPS), VidCompressorX creates a unified "difference score" that captures both computational and perceptual changes.
 
+> **Update, measured later:** the metrics live on very different scales (MSE in the hundreds, SSIM and LPIPS below 1), so those weights made the score about 99.9% MSE. Skip2Smooth's v2 selector divides each metric by its per-video median first, so all three count. Numbers are in the [Skip2Smooth write-up](/projects/skip2smooth).
+
 ## The Adaptive Selection Algorithm
 
 Here's where it gets clever. Instead of just looking at which frames are different, VidCompressorX also tracks *how fast* things are changing. It computes what I call the "delta difference"—essentially, the acceleration of visual change.
@@ -101,7 +103,7 @@ What really sets VidCompressorX apart is the collection of research tools. The `
 
 I chose H.264 as the default codec with CRF 23 because it offers the best compatibility across platforms while maintaining high quality. The CRF (Constant Rate Factor) value of 23 is visually lossless for most content while still providing good compression.
 
-For the metric combination weights, I experimented extensively. MSE gets 50% because it's the computational foundation. SSIM gets 30% because structural changes are important but can sometimes be too conservative. LPIPS gets 20% because while it's the most perceptually accurate, it can occasionally flag minor lighting changes as significant.
+For the metric combination weights, I experimented extensively. MSE gets 50% because it's the computational foundation. SSIM gets 30% because structural changes are important but can sometimes be too conservative. LPIPS gets 20% because while it's the most perceptually accurate, it can occasionally flag minor lighting changes as significant. (In practice the scales swamped all of this; see the update above.)
 
 The always-include-first-and-last-frame rule ensures videos can be properly reconstructed and prevents edge cases where extremely static videos might retain zero frames.
 

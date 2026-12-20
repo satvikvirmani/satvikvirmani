@@ -95,12 +95,12 @@ export const FEATURED: Featured[] = [
     problem:
       "Sharing a video on a weak connection takes forever, and most of what you send is frames that barely differ from the ones before them.",
     build:
-      "The sender scores every frame with MSE, SSIM and LPIPS and keeps only the keyframes that matter. The receiver uses Google’s FILM model to rebuild the frames in between. A separate CUDA service, s2s-gpu-metrics, computes the metrics in GPU batches.",
+      "The sender scores every frame with MSE, SSIM and LPIPS, normalized so all three actually count, and spaces the keyframes so no gap runs long. The receiver uses Google’s FILM model to rebuild the frames in between. A separate CUDA service, s2s-gpu-metrics, computes the metrics in GPU batches.",
     outcome:
-      "Files up to 90% smaller, played back as smooth full-frame video. It grew into three repos and is what I am researching now: a frame-interpolation video transmission framework.",
+      "On a 30 fps test clip it sends 61% less data than H.264, and at the same size it looks better, with 56% lower perceptual error. Below about 15 fps plain H.264 wins, and the write-up says so. It grew into three repos and is what I am researching now: a frame-interpolation video transmission framework.",
     stats: [
-      { value: 90, prefix: "↓", suffix: "%", caption: "smaller files, at best" },
-      { value: 3, caption: "perceptual metrics: MSE · SSIM · LPIPS" },
+      { value: 61, prefix: "↓", suffix: "%", caption: "less data than H.264, 30 fps test clip" },
+      { value: 56, prefix: "↓", suffix: "%", caption: "perceptual error vs H.264 at the same size" },
       { value: 3, caption: "repos: app, VidCompressorX, GPU metrics API" },
     ],
     github: "https://github.com/satvikvirmani/skip2smooth",
@@ -205,7 +205,7 @@ export const FUN_FACTS = [
 ];
 
 export const NUMBERS = [
-  { value: "90%", label: "Skip2Smooth", back: "Biggest file-size cut, rebuilt with AI interpolation." },
+  { value: "61%", label: "Skip2Smooth", back: "Less data than H.264 on a 30 fps clip, rebuilt with AI interpolation." },
   { value: "340KB", label: "Wingy Lite", back: "A whole animated companion, smaller than most images." },
   { value: "76★", label: "Artist Portfolio", back: "Beginner work from 2021. Still my most-starred repo, with 31 forks." },
   { value: "49", label: "Public repos", back: "From hand-coded Python modules to CUDA services." },
