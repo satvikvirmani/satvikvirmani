@@ -33,12 +33,17 @@ Everything is typed, tested and reproducible from one command line tool.
 
 All numbers are mean minus variance of the final profit and loss, over 10,000 test episodes. Closer to zero is better.
 
-| Trading costs (stock / option) | Textbook Delta-Vega | RL agent |
-|---|---|---|
-| none | −0.021 | −0.051 |
-| 1bp / 1% | −0.208 | −0.446 |
-| 1bp / 5% | −1.022 | **−0.851** |
-| 5bp / 5% | −1.198 | **−1.004** |
+<table>
+  <thead>
+    <tr><th>Trading costs (stock / option)</th><th>Textbook Delta-Vega</th><th>RL agent</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>none</td><td>−0.021</td><td>−0.051</td></tr>
+    <tr><td>1bp / 1%</td><td>−0.208</td><td>−0.446</td></tr>
+    <tr><td>1bp / 5%</td><td>−1.022</td><td><strong>−0.851</strong></td></tr>
+    <tr><td>5bp / 5%</td><td>−1.198</td><td><strong>−1.004</strong></td></tr>
+  </tbody>
+</table>
 
 ![Objective by cost scenario](/assets/projects/rl-derivative-hedging/scenarios.jpg)
 
